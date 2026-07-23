@@ -20,3 +20,5 @@ report.json
 *.bin
 .cache/
 artifacts/agent_reports/rewrites/
+artifacts/agent_reports/*_log*.txt
+artifacts/agent_reports_test/
