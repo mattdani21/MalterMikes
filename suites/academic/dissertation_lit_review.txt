@@ -1,0 +1,21 @@
+Chapter 2: Literature Review
+
+The present chapter synthesizes existing scholarship on adaptive learning systems in higher education. Furthermore, it situates the current study within ongoing debates regarding personalization, equity, and assessment integrity. Moreover, the review identifies conceptual gaps that motivate the empirical inquiry developed in subsequent chapters.
+
+2.1 Theoretical Foundations
+
+Scholars have long argued that instructional design should respond to learner variability. In particular, cognitive load theory provides a framework for understanding how instructional materials can overwhelm working memory when sequencing is poorly calibrated. Additionally, self-regulated learning models emphasize metacognitive monitoring as a determinant of academic persistence. Therefore, adaptive systems that adjust difficulty in real time are frequently positioned as a technological extension of these theoretical traditions.
+
+Nevertheless, the literature remains divided regarding the mechanisms through which adaptation produces learning gains. Some researchers contend that mastery-based progression is the primary driver of improvement. Others maintain that motivational scaffolding and timely feedback are more consequential. Consequently, empirical findings are heterogeneous and often contingent upon discipline, prior knowledge, and institutional context.
+
+2.2 Empirical Evidence
+
+A substantial body of quantitative research reports positive associations between adaptive platforms and examination performance. For example, multi-site studies in introductory STEM courses have documented moderate effect sizes relative to static digital textbooks. Furthermore, longitudinal analyses suggest that students with lower baseline preparation may benefit disproportionately from adaptive remediation pathways.
+
+However, several methodological limitations recur across this literature. First, many evaluations rely on convenience samples within a single institution. Second, treatment fidelity is inconsistently measured, which complicates causal interpretation. Third, outcome measures frequently privilege short-term recall over transfer and conceptual integration. As a result, claims of generalizable efficacy should be treated with caution.
+
+2.3 Equity and Access Considerations
+
+Beyond average treatment effects, recent scholarship interrogates distributional consequences. Adaptive systems that require continuous connectivity may exacerbate existing digital divides. Additionally, algorithmic recommendations can encode historical performance disparities if training data reflect prior inequities. Therefore, researchers increasingly call for fairness audits alongside conventional learning-outcome evaluations.
+
+In summary, the literature establishes a promising but incomplete evidence base. The present dissertation addresses this gap by examining both learning gains and equity-relevant process metrics within a controlled multi-course deployment.

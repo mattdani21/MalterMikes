@@ -1,0 +1,15 @@
+Product Brief: Local Document Humanizer API
+
+Problem
+Content teams generate drafts with large language models, then spend substantial time editing for voice and reducing AI-detectable uniformity. Existing cloud humanizers raise privacy and compliance concerns for regulated industries.
+
+Proposal
+Ship a local section-aware humanizer API that rewrites documents hierarchically, verifies meaning with cosine and NLI gates, and returns AI-likelihood scores before and after transformation.
+
+Success Metrics
+- Median AI-score reduction of at least 0.35 on internal academic and professional fixtures
+- Meaning retention cosine >= 0.85 on accepted outputs
+- p95 latency under 30 seconds per 500 words on GPU
+
+Non-Goals
+Cloud multi-tenancy, proprietary detector partnerships, and automatic submission to external academic integrity systems are out of scope for v1.

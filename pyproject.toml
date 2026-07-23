@@ -62,6 +62,7 @@ section_humanizer = ["py.typed"]
 testpaths = ["tests"]
 markers = [
     "slow: tests that download or run real models",
+    "agent: iterative agent-testing suite runs",
 ]
 addopts = "-q"
 

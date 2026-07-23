@@ -1,0 +1,24 @@
+{
+  "id": "professional",
+  "name": "Professional & Business Writing",
+  "description": "Workplace genres: memos, reports, and product briefs.",
+  "priority": 3,
+  "weight": 1.0,
+  "target_ai_score": 0.30,
+  "min_cosine": 0.82,
+  "max_iterations": 4,
+  "documents": [
+    {
+      "id": "strategy_memo",
+      "path": "strategy_memo.txt",
+      "genre": "memo",
+      "weight": 1.0
+    },
+    {
+      "id": "product_brief",
+      "path": "product_brief.txt",
+      "genre": "brief",
+      "weight": 1.0
+    }
+  ]
+}

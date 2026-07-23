@@ -1,0 +1,24 @@
+{
+  "id": "essays",
+  "name": "Argumentative Essays",
+  "description": "Undergraduate and graduate essay genres with thesis-driven structure.",
+  "priority": 2,
+  "weight": 1.5,
+  "target_ai_score": 0.28,
+  "min_cosine": 0.85,
+  "max_iterations": 5,
+  "documents": [
+    {
+      "id": "climate_policy_essay",
+      "path": "climate_policy_essay.txt",
+      "genre": "essay",
+      "weight": 1.0
+    },
+    {
+      "id": "education_tech_essay",
+      "path": "education_tech_essay.txt",
+      "genre": "essay",
+      "weight": 1.0
+    }
+  ]
+}

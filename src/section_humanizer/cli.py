@@ -119,6 +119,67 @@ def cmd_serve(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_agent_test(args: argparse.Namespace) -> int:
+    """Iterative suite runner that escalates until AI detection drops under target."""
+    from section_humanizer.agent_testing.mocks import build_mock_humanizer
+    from section_humanizer.agent_testing.runner import (
+        AgentTestRunner,
+        render_markdown_summary,
+        write_report,
+    )
+    from section_humanizer.agent_testing.suites import default_suites_root, list_suite_summaries
+
+    root = Path(args.suites_root) if args.suites_root else default_suites_root()
+    if args.list_suites:
+        for row in list_suite_summaries(root):
+            print(
+                f"{row['id']:14} pri={row['priority']} docs={row['documents']} "
+                f"target={row['target_ai_score']} genres={','.join(row['genres'])}"
+            )
+        return 0
+
+    suite_ids = None if args.all_suites or not args.suite else args.suite
+    # Agent tests manage their own preset ladder; start from standard base.
+    if not hasattr(args, "preset") or args.preset is None:
+        args.preset = "standard"
+    config = _build_config(args)
+    config = config.with_overrides(progress=False, use_nli=False if args.mock else config.use_nli)
+
+    factory = build_mock_humanizer if args.mock else None
+    out_dir = Path(args.out)
+    runner = AgentTestRunner(
+        config,
+        suites_root=root,
+        humanizer_factory=factory,
+        mock=bool(args.mock),
+        write_rewrites=bool(args.write_rewrites),
+        output_dir=out_dir,
+    )
+    summary = runner.run(
+        suite_ids=suite_ids,
+        genres=args.genre,
+        max_iterations=args.max_iterations,
+        gate_failure_rate=args.gate_failure_rate,
+        min_score_delta=args.min_score_delta,
+    )
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    json_path = out_dir / "agent_report.json"
+    md_path = out_dir / "agent_report.md"
+    write_report(summary, json_path)
+    md = render_markdown_summary(summary)
+    md_path.write_text(md, encoding="utf-8")
+
+    if args.json:
+        print(json.dumps(summary.to_dict(), indent=2))
+    else:
+        print(md)
+        logger.info("Wrote %s", json_path)
+        logger.info("Wrote %s", md_path)
+
+    return 0 if summary.passed else 1
+
+
 def _add_model_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--preset",
@@ -174,13 +235,55 @@ def build_parser() -> argparse.ArgumentParser:
     _add_model_args(serve)
     serve.set_defaults(func=cmd_serve)
 
+    agent = sub.add_parser(
+        "agent-test",
+        help="Run iterative agent test suites that drive AI detection scores down",
+    )
+    agent.add_argument(
+        "--suite",
+        action="append",
+        help="Suite id to run (repeatable). Default: all registry suites",
+    )
+    agent.add_argument("--all-suites", action="store_true", help="Explicitly run all suites")
+    agent.add_argument(
+        "--genre",
+        action="append",
+        help="Filter documents by genre (e.g. dissertation, thesis)",
+    )
+    agent.add_argument("--list-suites", action="store_true", help="List suites and exit")
+    agent.add_argument("--mock", action="store_true", help="Use mock models (no download)")
+    agent.add_argument("--max-iterations", type=int, default=None, help="Cap strategy ladder steps")
+    agent.add_argument(
+        "--gate-failure-rate",
+        type=float,
+        default=0.0,
+        help="Allowed fraction of failing docs per suite",
+    )
+    agent.add_argument(
+        "--min-score-delta",
+        type=float,
+        default=0.05,
+        help="Minimum mean AI-score reduction required per suite",
+    )
+    agent.add_argument("--suites-root", default=None, help="Path to suites/ directory")
+    agent.add_argument(
+        "--out",
+        default="artifacts/agent_reports",
+        help="Directory for JSON/Markdown reports",
+    )
+    agent.add_argument("--write-rewrites", action="store_true", help="Save best rewrite texts")
+    agent.add_argument("--json", action="store_true", help="Print full JSON summary to stdout")
+    _add_model_args(agent)
+    agent.set_defaults(func=cmd_agent_test)
+
     return parser
 
 
 def main(argv: Optional[list[str]] = None) -> None:
     # Backward-compatible flat flags: if first arg looks like -i, inject 'humanize'
     raw = list(argv) if argv is not None else sys.argv[1:]
-    if raw and raw[0] not in {"humanize", "score", "serve", "-h", "--help"}:
+    known = {"humanize", "score", "serve", "agent-test", "-h", "--help"}
+    if raw and raw[0] not in known:
         if raw[0].startswith("-"):
             raw = ["humanize"] + raw
 

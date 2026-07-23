@@ -19,3 +19,4 @@ report.json
 *.pt
 *.bin
 .cache/
+artifacts/agent_reports/rewrites/

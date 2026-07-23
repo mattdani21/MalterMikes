@@ -47,7 +47,37 @@ section-humanizer score -i out.txt --json
 
 # Local HTTP API
 section-humanizer serve --host 127.0.0.1 --port 8080 --fast
+
+# Iterative agent testing (drive AI detection down across suites)
+section-humanizer agent-test --mock --suite academic
+section-humanizer agent-test --mock --all-suites --out artifacts/agent_reports
+section-humanizer agent-test --mock --genre dissertation --write-rewrites
 ```
+
+### Agent testing suites
+
+Each suite run escalates a strategy ladder (`light` → `standard` → `enhanced` → `enhanced_plus` → `max_push`).  
+**Every iteration’s goal is a lower AI-detection score** while keeping meaning (cosine ≥ suite minimum).
+
+| Suite | Focus | Target AI score |
+|-------|--------|-----------------|
+| `academic` (**primary**) | Dissertations, thesis abstract, research proposal | ≤ 0.25 |
+| `essays` | Argumentative essays | ≤ 0.28 |
+| `professional` | Memos / product briefs | ≤ 0.30 |
+| `creative` | Narrative prose | ≤ 0.32 |
+
+```bash
+# List suites
+section-humanizer agent-test --list-suites
+
+# Academic-only (includes 3 dissertation chapters)
+python scripts/run_agent_tests.py --mock --suite academic
+
+# Dissertation genre filter
+python scripts/run_agent_tests.py --mock --genre dissertation --json-only
+```
+
+Reports land in `artifacts/agent_reports/agent_report.json` and `.md`. Exit code is non-zero if suite gates fail (CI-friendly).
 
 ### Presets
 
@@ -125,6 +155,7 @@ python scripts/eval_harness.py --input examples/sample_essay.txt --fast --json
 
 ```bash
 pytest
+pytest -m agent          # agent-testing suite tests
 # Optional real-model smoke:
 RUN_SLOW_TESTS=1 pytest -m slow
 ```
