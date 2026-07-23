@@ -29,6 +29,7 @@ class StrategyStep:
     base_candidates: Optional[int] = None
     early_exit_ai_score: Optional[float] = None
     skip_if_ai_below: Optional[float] = None
+    target_ai_score: Optional[float] = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -41,6 +42,22 @@ DEFAULT_STRATEGY_LADDER: tuple[StrategyStep, ...] = (
     StrategyStep("enhanced_plus", "enhanced", 0.90, 8, base_candidates=9, early_exit_ai_score=0.18),
     StrategyStep("max_push", "enhanced", 1.00, 10, base_candidates=11, early_exit_ai_score=0.15, skip_if_ai_below=0.15),
 )
+
+# Ladder aimed at sub-10% AI detection on hard academic detectors
+STEALTH_STRATEGY_LADDER: tuple[StrategyStep, ...] = (
+    StrategyStep("standard", "standard", 0.55, 5, base_candidates=6, early_exit_ai_score=0.25, target_ai_score=0.10),
+    StrategyStep("enhanced", "enhanced", 0.75, 8, base_candidates=8, early_exit_ai_score=0.15, target_ai_score=0.10),
+    StrategyStep("stealth", "stealth", 0.95, 12, base_candidates=10, early_exit_ai_score=0.10, skip_if_ai_below=0.10, target_ai_score=0.10),
+    StrategyStep("stealth_plus", "stealth", 1.00, 14, base_candidates=12, early_exit_ai_score=0.08, skip_if_ai_below=0.08, target_ai_score=0.08),
+    StrategyStep("stealth_max", "stealth", 1.00, 16, base_candidates=14, early_exit_ai_score=0.05, skip_if_ai_below=0.05, target_ai_score=0.05),
+)
+
+
+def ladder_for_target(target_ai_score: float) -> tuple[StrategyStep, ...]:
+    if target_ai_score <= 0.10:
+        return STEALTH_STRATEGY_LADDER
+    return DEFAULT_STRATEGY_LADDER
+
 
 
 @dataclass
@@ -119,6 +136,7 @@ class DetectionMinimizationAgent:
         reuse_humanizer: bool = False,
     ):
         self.base_config = base_config
+        self._custom_ladder = strategy_ladder is not None
         self.strategy_ladder = list(strategy_ladder or DEFAULT_STRATEGY_LADDER)
         self.humanizer_factory = humanizer_factory or (lambda cfg: SectionHumanizer(cfg))
         self.reuse_humanizer = reuse_humanizer
@@ -137,6 +155,8 @@ class DetectionMinimizationAgent:
             overrides["early_exit_ai_score"] = step.early_exit_ai_score
         if step.skip_if_ai_below is not None:
             overrides["skip_if_ai_below"] = step.skip_if_ai_below
+        if step.target_ai_score is not None:
+            overrides["target_ai_score"] = step.target_ai_score
         return cfg.with_overrides(**overrides)
 
     def _get_humanizer(self, cfg: HumanizerConfig) -> SectionHumanizer:
@@ -169,7 +189,11 @@ class DetectionMinimizationAgent:
         min_cosine: float = 0.85,
         max_iterations: Optional[int] = None,
     ) -> DocumentAgentResult:
-        ladder = self.strategy_ladder[: max_iterations or len(self.strategy_ladder)]
+        if self._custom_ladder:
+            ladder = list(self.strategy_ladder)
+        else:
+            ladder = list(ladder_for_target(target_ai_score))
+        ladder = ladder[: max_iterations or len(ladder)]
         # Baseline score with a light config humanizer (detector only)
         probe = self._get_humanizer(self._config_for_step(ladder[0]))
         initial_ai = probe.score(text)

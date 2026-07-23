@@ -1,0 +1,65 @@
+{
+  "document_id": "lbca_abstract_target",
+  "suite_id": "chase",
+  "genre": "dissertation",
+  "initial_ai_score": 0.998721182346344,
+  "final_ai_score": 0.0034572521690279245,
+  "ai_score_delta": 0.9952639301773161,
+  "mean_cosine": 0.974112331867218,
+  "iterations_used": 4,
+  "reached_target": true,
+  "passed": true,
+  "gate_messages": [],
+  "weight": 1.0,
+  "iterations": [
+    {
+      "iteration": 1,
+      "strategy": "standard",
+      "preset": "standard",
+      "intensity": 0.55,
+      "max_attempts": 5,
+      "ai_score": 0.6033113598823547,
+      "mean_cosine": 0.9809625915118626,
+      "elapsed_sec": 22.513814309997542,
+      "accepted": true,
+      "reason": "accepted"
+    },
+    {
+      "iteration": 2,
+      "strategy": "enhanced",
+      "preset": "enhanced",
+      "intensity": 0.75,
+      "max_attempts": 8,
+      "ai_score": 0.6071566343307495,
+      "mean_cosine": 0.978011395250048,
+      "elapsed_sec": 48.96988019999844,
+      "accepted": false,
+      "reason": "rejected: no AI-score improvement"
+    },
+    {
+      "iteration": 3,
+      "strategy": "stealth",
+      "preset": "stealth",
+      "intensity": 0.95,
+      "max_attempts": 12,
+      "ai_score": 0.1295148879289627,
+      "mean_cosine": 0.9807723590305873,
+      "elapsed_sec": 111.2539736549952,
+      "accepted": true,
+      "reason": "accepted"
+    },
+    {
+      "iteration": 4,
+      "strategy": "stealth_plus",
+      "preset": "stealth",
+      "intensity": 1.0,
+      "max_attempts": 14,
+      "ai_score": 0.0034572521690279245,
+      "mean_cosine": 0.974112331867218,
+      "elapsed_sec": 144.1996834849997,
+      "accepted": true,
+      "reason": "accepted"
+    }
+  ],
+  "best_text_chars": 1971
+}

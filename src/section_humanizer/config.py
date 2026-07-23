@@ -11,12 +11,17 @@ class Preset(str, Enum):
     LIGHT = "light"
     STANDARD = "standard"
     ENHANCED = "enhanced"
+    STEALTH = "stealth"
+
+
+# Stronger default for academic/agent chase (Hello-SimpleAI often under-flags technical prose)
+HARD_DETECTOR_MODEL = "fakespot-ai/roberta-base-ai-text-detection-v1"
 
 
 @dataclass
 class ModelConfig:
     paraphraser_model: str = "humarin/chatgpt_paraphraser_on_T5_base"
-    detector_model: str = "Hello-SimpleAI/chatgpt-detector-roberta"
+    detector_model: str = HARD_DETECTOR_MODEL
     similarity_model: str = "all-MiniLM-L6-v2"
     entailment_model: str = "roberta-large-mnli"
     use_gpt2: bool = False
@@ -48,6 +53,10 @@ class HumanizerConfig:
     max_output_length: int = 256
     detector_max_length: int = 512
     progress: bool = True
+    use_structural: bool = True
+    rewrite_from_best: bool = True
+    target_ai_score: Optional[float] = None
+    sentence_chunk_size: int = 2  # split long paragraphs into N-sentence chunks
 
     def with_overrides(self, **kwargs: Any) -> "HumanizerConfig":
         return replace(self, **kwargs)
@@ -81,6 +90,23 @@ _PRESET_OVERRIDES: Mapping[Preset, Mapping[str, Any]] = {
         "candidate_growth": 3,
         "early_exit_ai_score": 0.20,
         "skip_if_ai_below": 0.25,
+    },
+    Preset.STEALTH: {
+        "intensity": 0.95,
+        "max_attempts": 12,
+        "base_candidates": 10,
+        "candidate_growth": 2,
+        "early_exit_ai_score": 0.10,
+        "skip_if_ai_below": 0.10,
+        "final_imperfection_ai_threshold": 0.12,
+        "target_ai_score": 0.10,
+        "similarity_threshold": 0.82,
+        "similarity_margin": 0.10,
+        "use_structural": True,
+        "rewrite_from_best": True,
+        "sentence_chunk_size": 2,
+        "max_input_length": 384,
+        "max_output_length": 384,
     },
 }
 

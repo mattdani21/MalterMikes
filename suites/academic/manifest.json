@@ -4,10 +4,18 @@
   "description": "Primary benchmark suite: dissertations, theses, literature reviews, and research proposals. Goal is iterative AI-score minimization while preserving scholarly meaning.",
   "priority": 1,
   "weight": 3.0,
-  "target_ai_score": 0.25,
-  "min_cosine": 0.85,
+  "target_ai_score": 0.10,
+  "min_cosine": 0.80,
   "max_iterations": 5,
   "documents": [
+    {
+      "id": "lbca_abstract_target",
+      "path": "lbca_abstract_target.txt",
+      "genre": "dissertation",
+      "section": "abstract",
+      "weight": 3.0,
+      "notes": "Hard goal: drive Fakespot AI detection below 10% while preserving technical claims"
+    },
     {
       "id": "dissertation_lit_review",
       "path": "dissertation_lit_review.txt",

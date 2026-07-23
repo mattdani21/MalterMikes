@@ -48,11 +48,12 @@ def test_registry_primary_is_academic():
 def test_academic_suite_has_dissertation_docs():
     suite = load_suite("academic", root=SUITES)
     assert suite.priority == 1
-    assert suite.target_ai_score <= 0.25
+    assert suite.target_ai_score <= 0.10
     genres = {d.genre for d in suite.documents}
     assert "dissertation" in genres
     assert "thesis" in genres
     assert len(suite.documents) >= 5
+    assert any(d.id == "lbca_abstract_target" for d in suite.documents)
     for doc in suite.documents:
         assert doc.text.strip()
         assert len(doc.text.split()) > 40
@@ -72,7 +73,8 @@ def test_genre_filter_dissertation_only():
     assert len(suites) == 1
     assert suites[0].id == "academic"
     assert all(d.genre == "dissertation" for d in suites[0].documents)
-    assert len(suites[0].documents) == 3
+    assert len(suites[0].documents) >= 3
+    assert any(d.id == "lbca_abstract_target" for d in suites[0].documents)
 
 
 def test_document_gates():

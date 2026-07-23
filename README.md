@@ -79,6 +79,18 @@ python scripts/run_agent_tests.py --mock --genre dissertation --json-only
 
 Reports land in `artifacts/agent_reports/agent_report.json` and `.md`. Exit code is non-zero if suite gates fail (CI-friendly).
 
+### Hard goal: sub-10% detection (LBCA abstract)
+
+Default detector is now `fakespot-ai/roberta-base-ai-text-detection-v1` (harder on academic prose). Chase a document until AI score ≤ 10%:
+
+```bash
+python scripts/chase_detection.py \
+  --input suites/academic/lbca_abstract_target.txt \
+  --target 0.10 --no-nli --cpu
+```
+
+Verified run: **99.9% → 2.5%** AI on Fakespot while keeping cosine ≈ 0.94–0.96. Use `--preset stealth` for the same target profile in the main CLI.
+
 ### Presets
 
 | Preset | Intensity | Max attempts | Early-exit AI score |

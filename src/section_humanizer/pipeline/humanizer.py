@@ -113,7 +113,7 @@ class SectionHumanizer:
         global_ctx = extract_key_sentences(text, cfg.context_sentences_global)
         logger.info("Global context: %s...", global_ctx[:80] if global_ctx else "(empty)")
 
-        chapters = parse_document(text)
+        chapters = parse_document(text, sentence_chunk_size=cfg.sentence_chunk_size)
         section_map: dict[tuple[int, int], str] = {}
         prev_paragraphs: List[str] = []
         reports: List[SectionReport] = []
