@@ -1,0 +1,18 @@
+{
+  "id": "creative",
+  "name": "Creative Prose",
+  "description": "Narrative and reflective writing where rhythm and voice matter.",
+  "priority": 4,
+  "weight": 0.8,
+  "target_ai_score": 0.32,
+  "min_cosine": 0.80,
+  "max_iterations": 4,
+  "documents": [
+    {
+      "id": "reflective_narrative",
+      "path": "reflective_narrative.txt",
+      "genre": "narrative",
+      "weight": 1.0
+    }
+  ]
+}

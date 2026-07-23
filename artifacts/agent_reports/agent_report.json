@@ -1,0 +1,555 @@
+{
+  "started_at": "2026-07-23T15:48:44.150175+00:00",
+  "finished_at": "2026-07-23T15:48:44.163772+00:00",
+  "elapsed_sec": 0.01359426100316341,
+  "mock": true,
+  "primary_suite": "academic",
+  "passed": true,
+  "academic_passed": true,
+  "dissertation_mean_final_ai": 0.17999999999999994,
+  "suite_count": 4,
+  "suites_passed": 4,
+  "overall_mean_initial_ai": 0.623864258347017,
+  "overall_mean_final_ai": 0.21232074438970983,
+  "overall_mean_ai_delta": 0.41154351395730715,
+  "suites": [
+    {
+      "suite_id": "academic",
+      "suite_name": "Academic Writing",
+      "weight": 3.0,
+      "target_ai_score": 0.25,
+      "passed": true,
+      "gate": {
+        "passed": true,
+        "checks": {
+          "failure_rate_ok": true,
+          "mean_ai_ok": true,
+          "cosine_ok": true,
+          "delta_ok": true
+        },
+        "messages": []
+      },
+      "elapsed_sec": 0.009011005000502337,
+      "document_count": 5,
+      "pass_count": 5,
+      "mean_initial_ai": 0.6701149425287357,
+      "mean_final_ai": 0.18287356321839074,
+      "mean_ai_delta": 0.48724137931034495,
+      "mean_cosine": 0.9200000000000002,
+      "documents": [
+        {
+          "document_id": "dissertation_lit_review",
+          "suite_id": "academic",
+          "genre": "dissertation",
+          "initial_ai_score": 0.86,
+          "final_ai_score": 0.15999999999999992,
+          "ai_score_delta": 0.7000000000000001,
+          "mean_cosine": 0.92,
+          "iterations_used": 3,
+          "reached_target": true,
+          "passed": true,
+          "gate_messages": [],
+          "weight": 2.0,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategy": "light",
+              "preset": "light",
+              "intensity": 0.3,
+              "max_attempts": 3,
+              "ai_score": 0.51,
+              "mean_cosine": 0.92,
+              "elapsed_sec": 0.001287945000512991,
+              "accepted": true,
+              "reason": "accepted"
+            },
+            {
+              "iteration": 2,
+              "strategy": "standard",
+              "preset": "standard",
+              "intensity": 0.5,
+              "max_attempts": 5,
+              "ai_score": 0.36999999999999994,
+              "mean_cosine": 0.92,
+              "elapsed_sec": 0.0006279159970290493,
+              "accepted": true,
+              "reason": "accepted"
+            },
+            {
+              "iteration": 3,
+              "strategy": "enhanced",
+              "preset": "enhanced",
+              "intensity": 0.7,
+              "max_attempts": 6,
+              "ai_score": 0.15999999999999992,
+              "mean_cosine": 0.92,
+              "elapsed_sec": 0.0003482689971860964,
+              "accepted": true,
+              "reason": "accepted"
+            }
+          ],
+          "best_text_chars": 3155
+        },
+        {
+          "document_id": "dissertation_methodology",
+          "suite_id": "academic",
+          "genre": "dissertation",
+          "initial_ai_score": 0.45,
+          "final_ai_score": 0.22999999999999993,
+          "ai_score_delta": 0.22000000000000008,
+          "mean_cosine": 0.92,
+          "iterations_used": 2,
+          "reached_target": true,
+          "passed": true,
+          "gate_messages": [],
+          "weight": 2.0,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategy": "light",
+              "preset": "light",
+              "intensity": 0.3,
+              "max_attempts": 3,
+              "ai_score": 0.36999999999999994,
+              "mean_cosine": 0.92,
+              "elapsed_sec": 0.0009994720021495596,
+              "accepted": true,
+              "reason": "accepted"
+            },
+            {
+              "iteration": 2,
+              "strategy": "standard",
+              "preset": "standard",
+              "intensity": 0.5,
+              "max_attempts": 5,
+              "ai_score": 0.22999999999999993,
+              "mean_cosine": 0.92,
+              "elapsed_sec": 0.0003928039986931253,
+              "accepted": true,
+              "reason": "accepted"
+            }
+          ],
+          "best_text_chars": 2824
+        },
+        {
+          "document_id": "dissertation_discussion",
+          "suite_id": "academic",
+          "genre": "dissertation",
+          "initial_ai_score": 0.78,
+          "final_ai_score": 0.07999999999999996,
+          "ai_score_delta": 0.7000000000000001,
+          "mean_cosine": 0.9200000000000002,
+          "iterations_used": 3,
+          "reached_target": true,
+          "passed": true,
+          "gate_messages": [],
+          "weight": 2.0,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategy": "light",
+              "preset": "light",
+              "intensity": 0.3,
+              "max_attempts": 3,
+              "ai_score": 0.43,
+              "mean_cosine": 0.9200000000000002,
+              "elapsed_sec": 0.000785013002314372,
+              "accepted": true,
+              "reason": "accepted"
+            },
+            {
+              "iteration": 2,
+              "strategy": "standard",
+              "preset": "standard",
+              "intensity": 0.5,
+              "max_attempts": 5,
+              "ai_score": 0.29,
+              "mean_cosine": 0.9200000000000002,
+              "elapsed_sec": 0.00030073300149524584,
+              "accepted": true,
+              "reason": "accepted"
+            },
+            {
+              "iteration": 3,
+              "strategy": "enhanced",
+              "preset": "enhanced",
+              "intensity": 0.7,
+              "max_attempts": 6,
+              "ai_score": 0.07999999999999996,
+              "mean_cosine": 0.9200000000000002,
+              "elapsed_sec": 0.0003024560028279666,
+              "accepted": true,
+              "reason": "accepted"
+            }
+          ],
+          "best_text_chars": 2785
+        },
+        {
+          "document_id": "thesis_abstract",
+          "suite_id": "academic",
+          "genre": "thesis",
+          "initial_ai_score": 0.74,
+          "final_ai_score": 0.24999999999999994,
+          "ai_score_delta": 0.49000000000000005,
+          "mean_cosine": 0.92,
+          "iterations_used": 2,
+          "reached_target": true,
+          "passed": true,
+          "gate_messages": [],
+          "weight": 1.5,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategy": "light",
+              "preset": "light",
+              "intensity": 0.3,
+              "max_attempts": 3,
+              "ai_score": 0.38999999999999996,
+              "mean_cosine": 0.92,
+              "elapsed_sec": 0.00025290600024163723,
+              "accepted": true,
+              "reason": "accepted"
+            },
+            {
+              "iteration": 2,
+              "strategy": "standard",
+              "preset": "standard",
+              "intensity": 0.5,
+              "max_attempts": 5,
+              "ai_score": 0.24999999999999994,
+              "mean_cosine": 0.92,
+              "elapsed_sec": 9.459200009587221e-05,
+              "accepted": true,
+              "reason": "accepted"
+            }
+          ],
+          "best_text_chars": 850
+        },
+        {
+          "document_id": "research_proposal",
+          "suite_id": "academic",
+          "genre": "proposal",
+          "initial_ai_score": 0.45,
+          "final_ai_score": 0.22999999999999993,
+          "ai_score_delta": 0.22000000000000008,
+          "mean_cosine": 0.92,
+          "iterations_used": 2,
+          "reached_target": true,
+          "passed": true,
+          "gate_messages": [],
+          "weight": 1.2,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategy": "light",
+              "preset": "light",
+              "intensity": 0.3,
+              "max_attempts": 3,
+              "ai_score": 0.36999999999999994,
+              "mean_cosine": 0.92,
+              "elapsed_sec": 0.000795841002400266,
+              "accepted": true,
+              "reason": "accepted"
+            },
+            {
+              "iteration": 2,
+              "strategy": "standard",
+              "preset": "standard",
+              "intensity": 0.5,
+              "max_attempts": 5,
+              "ai_score": 0.22999999999999993,
+              "mean_cosine": 0.92,
+              "elapsed_sec": 0.0004260099995008204,
+              "accepted": true,
+              "reason": "accepted"
+            }
+          ],
+          "best_text_chars": 2095
+        }
+      ]
+    },
+    {
+      "suite_id": "essays",
+      "suite_name": "Argumentative Essays",
+      "weight": 1.5,
+      "target_ai_score": 0.28,
+      "passed": true,
+      "gate": {
+        "passed": true,
+        "checks": {
+          "failure_rate_ok": true,
+          "mean_ai_ok": true,
+          "cosine_ok": true,
+          "delta_ok": true
+        },
+        "messages": []
+      },
+      "elapsed_sec": 0.0017261649991269223,
+      "document_count": 2,
+      "pass_count": 2,
+      "mean_initial_ai": 0.74,
+      "mean_final_ai": 0.24999999999999994,
+      "mean_ai_delta": 0.49000000000000005,
+      "mean_cosine": 0.9200000000000002,
+      "documents": [
+        {
+          "document_id": "climate_policy_essay",
+          "suite_id": "essays",
+          "genre": "essay",
+          "initial_ai_score": 0.74,
+          "final_ai_score": 0.24999999999999994,
+          "ai_score_delta": 0.49000000000000005,
+          "mean_cosine": 0.9200000000000002,
+          "iterations_used": 2,
+          "reached_target": true,
+          "passed": true,
+          "gate_messages": [],
+          "weight": 1.0,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategy": "light",
+              "preset": "light",
+              "intensity": 0.3,
+              "max_attempts": 3,
+              "ai_score": 0.38999999999999996,
+              "mean_cosine": 0.9200000000000002,
+              "elapsed_sec": 0.0004659670012188144,
+              "accepted": true,
+              "reason": "accepted"
+            },
+            {
+              "iteration": 2,
+              "strategy": "standard",
+              "preset": "standard",
+              "intensity": 0.5,
+              "max_attempts": 5,
+              "ai_score": 0.24999999999999994,
+              "mean_cosine": 0.9200000000000002,
+              "elapsed_sec": 0.00020150699856458232,
+              "accepted": true,
+              "reason": "accepted"
+            }
+          ],
+          "best_text_chars": 1374
+        },
+        {
+          "document_id": "education_tech_essay",
+          "suite_id": "essays",
+          "genre": "essay",
+          "initial_ai_score": 0.74,
+          "final_ai_score": 0.24999999999999994,
+          "ai_score_delta": 0.49000000000000005,
+          "mean_cosine": 0.9200000000000002,
+          "iterations_used": 2,
+          "reached_target": true,
+          "passed": true,
+          "gate_messages": [],
+          "weight": 1.0,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategy": "light",
+              "preset": "light",
+              "intensity": 0.3,
+              "max_attempts": 3,
+              "ai_score": 0.38999999999999996,
+              "mean_cosine": 0.9200000000000002,
+              "elapsed_sec": 0.0004877539977314882,
+              "accepted": true,
+              "reason": "accepted"
+            },
+            {
+              "iteration": 2,
+              "strategy": "standard",
+              "preset": "standard",
+              "intensity": 0.5,
+              "max_attempts": 5,
+              "ai_score": 0.24999999999999994,
+              "mean_cosine": 0.9200000000000002,
+              "elapsed_sec": 0.00019055000302614644,
+              "accepted": true,
+              "reason": "accepted"
+            }
+          ],
+          "best_text_chars": 1423
+        }
+      ]
+    },
+    {
+      "suite_id": "professional",
+      "suite_name": "Professional & Business Writing",
+      "weight": 1.0,
+      "target_ai_score": 0.3,
+      "passed": true,
+      "gate": {
+        "passed": true,
+        "checks": {
+          "failure_rate_ok": true,
+          "mean_ai_ok": true,
+          "cosine_ok": true,
+          "delta_ok": true
+        },
+        "messages": []
+      },
+      "elapsed_sec": 0.0017446359997848049,
+      "document_count": 2,
+      "pass_count": 2,
+      "mean_initial_ai": 0.45,
+      "mean_final_ai": 0.22999999999999993,
+      "mean_ai_delta": 0.22000000000000008,
+      "mean_cosine": 0.92,
+      "documents": [
+        {
+          "document_id": "strategy_memo",
+          "suite_id": "professional",
+          "genre": "memo",
+          "initial_ai_score": 0.45,
+          "final_ai_score": 0.22999999999999993,
+          "ai_score_delta": 0.22000000000000008,
+          "mean_cosine": 0.92,
+          "iterations_used": 2,
+          "reached_target": true,
+          "passed": true,
+          "gate_messages": [],
+          "weight": 1.0,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategy": "light",
+              "preset": "light",
+              "intensity": 0.3,
+              "max_attempts": 3,
+              "ai_score": 0.36999999999999994,
+              "mean_cosine": 0.92,
+              "elapsed_sec": 0.0004433430003700778,
+              "accepted": true,
+              "reason": "accepted"
+            },
+            {
+              "iteration": 2,
+              "strategy": "standard",
+              "preset": "standard",
+              "intensity": 0.5,
+              "max_attempts": 5,
+              "ai_score": 0.22999999999999993,
+              "mean_cosine": 0.92,
+              "elapsed_sec": 0.0001973430007637944,
+              "accepted": true,
+              "reason": "accepted"
+            }
+          ],
+          "best_text_chars": 1058
+        },
+        {
+          "document_id": "product_brief",
+          "suite_id": "professional",
+          "genre": "brief",
+          "initial_ai_score": 0.45,
+          "final_ai_score": 0.22999999999999993,
+          "ai_score_delta": 0.22000000000000008,
+          "mean_cosine": 0.92,
+          "iterations_used": 2,
+          "reached_target": true,
+          "passed": true,
+          "gate_messages": [],
+          "weight": 1.0,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategy": "light",
+              "preset": "light",
+              "intensity": 0.3,
+              "max_attempts": 3,
+              "ai_score": 0.36999999999999994,
+              "mean_cosine": 0.92,
+              "elapsed_sec": 0.0005168800016690511,
+              "accepted": true,
+              "reason": "accepted"
+            },
+            {
+              "iteration": 2,
+              "strategy": "standard",
+              "preset": "standard",
+              "intensity": 0.5,
+              "max_attempts": 5,
+              "ai_score": 0.22999999999999993,
+              "mean_cosine": 0.92,
+              "elapsed_sec": 0.0002499680012988392,
+              "accepted": true,
+              "reason": "accepted"
+            }
+          ],
+          "best_text_chars": 1024
+        }
+      ]
+    },
+    {
+      "suite_id": "creative",
+      "suite_name": "Creative Prose",
+      "weight": 0.8,
+      "target_ai_score": 0.32,
+      "passed": true,
+      "gate": {
+        "passed": true,
+        "checks": {
+          "failure_rate_ok": true,
+          "mean_ai_ok": true,
+          "cosine_ok": true,
+          "delta_ok": true
+        },
+        "messages": []
+      },
+      "elapsed_sec": 0.0006223199998203199,
+      "document_count": 1,
+      "pass_count": 1,
+      "mean_initial_ai": 0.45,
+      "mean_final_ai": 0.22999999999999993,
+      "mean_ai_delta": 0.22000000000000008,
+      "mean_cosine": 0.92,
+      "documents": [
+        {
+          "document_id": "reflective_narrative",
+          "suite_id": "creative",
+          "genre": "narrative",
+          "initial_ai_score": 0.45,
+          "final_ai_score": 0.22999999999999993,
+          "ai_score_delta": 0.22000000000000008,
+          "mean_cosine": 0.92,
+          "iterations_used": 2,
+          "reached_target": true,
+          "passed": true,
+          "gate_messages": [],
+          "weight": 1.0,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategy": "light",
+              "preset": "light",
+              "intensity": 0.3,
+              "max_attempts": 3,
+              "ai_score": 0.36999999999999994,
+              "mean_cosine": 0.92,
+              "elapsed_sec": 0.00031973799923434854,
+              "accepted": true,
+              "reason": "accepted"
+            },
+            {
+              "iteration": 2,
+              "strategy": "standard",
+              "preset": "standard",
+              "intensity": 0.5,
+              "max_attempts": 5,
+              "ai_score": 0.22999999999999993,
+              "mean_cosine": 0.92,
+              "elapsed_sec": 0.00012339200111455284,
+              "accepted": true,
+              "reason": "accepted"
+            }
+          ],
+          "best_text_chars": 766
+        }
+      ]
+    }
+  ]
+}

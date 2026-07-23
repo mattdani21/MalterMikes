@@ -1,0 +1,19 @@
+Chapter 5: Discussion
+
+The findings indicate that adaptive instructional pathways were associated with modest but statistically significant gains in conceptual understanding relative to static digital materials. The estimated effect was larger among students with lower prior preparation, which aligns with theoretical expectations derived from cognitive load and mastery-learning frameworks. At the same time, the results do not support claims of uniformly transformative impact across all learner subgroups.
+
+5.1 Interpretation of Main Effects
+
+The primary effect size falls within the range reported by multi-site STEM evaluations of adaptive platforms. This convergence strengthens confidence that the observed gains are not idiosyncratic to a single course context. Nevertheless, the absolute magnitude of improvement remains modest, suggesting that adaptation is best understood as a complementary instructional lever rather than a substitute for high-quality teaching.
+
+Notably, process metrics reveal that adaptive learners revisited foundational modules more frequently. This pattern is consistent with the hypothesis that difficulty adjustment increases productive struggle without inducing disengagement. However, the present design cannot fully disentangle difficulty adaptation from the denser feedback schedule embedded in the adaptive platform.
+
+5.2 Equity Implications
+
+Differential benefits for lower-preparation students are encouraging from an equity perspective. Yet engagement gaps persisted for students reporting unstable internet access, echoing concerns raised in the literature on digital divides. Consequently, institutions considering large-scale adoption should pair adaptive tooling with access supports and offline contingencies.
+
+5.3 Limitations and Future Research
+
+Several limitations warrant emphasis. First, quasi-experimental assignment leaves residual confounding possible despite covariate adjustment. Second, outcome measures emphasize conceptual understanding within a single term and do not capture long-run transfer. Third, instructor facilitation quality was standardized but not independently audited in every session. Future work should incorporate randomized designs, delayed posttests, and qualitative process tracing to clarify mechanisms.
+
+In conclusion, the dissertation contributes evidence that carefully designed adaptive pathways can improve learning outcomes while partially narrowing preparation-related gaps. The results also underscore that technological adaptation alone is insufficient without attention to access, measurement validity, and instructional context.

@@ -1,0 +1,23 @@
+Chapter 3: Methodology
+
+This chapter describes the research design, sampling strategy, instruments, and analytic procedures employed in the study. The overarching aim was to evaluate whether adaptive instructional pathways improve conceptual understanding relative to a non-adaptive digital control condition, while also examining differential effects across prior-preparation subgroups.
+
+3.1 Research Design
+
+A quasi-experimental pretest–posttest design was implemented across four undergraduate courses during a single academic term. Courses were assigned to either an adaptive condition or a static-content condition based on instructor consent and scheduling constraints. Although randomized assignment at the student level was not feasible, pretest covariates and fixed effects were used to reduce selection bias.
+
+3.2 Participants
+
+The analytic sample comprised 412 students who completed both pretest and posttest assessments. Participants were enrolled in introductory biology, chemistry, economics, and psychology. Demographic characteristics were broadly consistent with institutional enrollment patterns. Informed consent was obtained in accordance with the institutional review board protocol.
+
+3.3 Materials and Procedures
+
+In the adaptive condition, learners progressed through modular units that adjusted item difficulty according to recent response accuracy and response latency. In the control condition, learners accessed the same content in a fixed sequence without difficulty adaptation. Both conditions included weekly quizzes and a cumulative final examination. Instructors received standardized facilitation guidelines to minimize instructional drift.
+
+3.4 Measures
+
+Conceptual understanding was measured using a discipline-adapted instrument validated in prior pilots (Cronbach's alpha = 0.84). Prior preparation was indexed by a composite of placement scores and secondary-school grade-point averages. Engagement process metrics included time-on-task, hint usage, and revisitation rates. Missing data were addressed through multiple imputation under a missing-at-random assumption after diagnostic checks.
+
+3.5 Analytic Strategy
+
+Primary analyses used multilevel regression models with students nested within courses. The focal estimate was the adjusted posttest difference between conditions, controlling for pretest score, prior preparation, and course fixed effects. Heterogeneous effects were examined via interaction terms. Robustness checks included alternative clustering, complete-case analysis, and placebo outcomes. All analyses were preregistered where feasible, and deviations are documented in Appendix B.

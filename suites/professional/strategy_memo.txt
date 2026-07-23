@@ -1,0 +1,12 @@
+MEMORANDUM
+
+To: Executive Leadership Team
+From: Strategy Operations
+Date: 2026-03-12
+Subject: Recommendation to Pilot Regional Fulfillment Hubs
+
+This memo recommends a six-month pilot of two regional fulfillment hubs to reduce delivery latency in the Southeast and Mountain West. Current network analysis shows median delivery times exceeding competitive benchmarks by 18 hours in these regions.
+
+The pilot would lease modular warehouse capacity, redeploy existing inventory buffers, and instrument service-level dashboards weekly. Estimated incremental cost is $2.4M for the pilot window, with projected contribution-margin recovery within three quarters if latency gains convert at historical elasticity.
+
+Risks include lease inflexibility and temporary inventory imbalance. Mitigations include short-term lease riders and a staged SKU migration plan. We request approval to proceed with site selection and vendor diligence by April 1.

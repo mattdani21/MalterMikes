@@ -1,0 +1,23 @@
+Research Proposal: Adaptive Feedback and Academic Integrity in Online Assessment
+
+1. Problem Statement
+
+Online assessment has expanded rapidly, yet concerns about academic integrity and authentic demonstration of learning remain unresolved. Adaptive feedback systems promise to personalize support, but they may also alter the incentives and opportunities for unauthorized assistance. This proposal outlines a mixed-methods study to examine how adaptive feedback timing influences both learning outcomes and integrity-related behaviors.
+
+2. Research Questions
+
+RQ1: Does delayed adaptive feedback improve conceptual retention relative to immediate feedback in online quizzes?
+RQ2: How do students describe the relationship between feedback timing and decisions about seeking unauthorized help?
+RQ3: Do effects differ by prior preparation and course discipline?
+
+3. Proposed Methods
+
+A randomized crossover design will assign students to immediate versus delayed feedback conditions across consecutive assessment modules. Quantitative outcomes will include quiz accuracy, delayed retention items, and platform interaction logs. Qualitative interviews (n ≈ 30) will explore decision-making around help-seeking. Integrity signals will be measured through process anomalies and self-report scales, interpreted cautiously and never as definitive misconduct adjudications.
+
+4. Significance
+
+The study aims to inform assessment design that supports learning without naively assuming that personalization is integrity-neutral. Findings will be relevant to instructional designers, academic integrity offices, and researchers studying AI-mediated learning environments.
+
+5. Timeline and Ethics
+
+Data collection is planned over two academic terms following IRB approval. All participants will receive clear consent language describing logging practices, data retention, and the voluntary nature of interviews.

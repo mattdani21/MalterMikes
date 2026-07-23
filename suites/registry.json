@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "description": "Agent testing registry for iterative AI-detection minimization",
+  "default_target_ai_score": 0.28,
+  "default_min_cosine": 0.85,
+  "default_max_iterations": 5,
+  "suites": ["academic", "essays", "professional", "creative"],
+  "primary_suite": "academic",
+  "primary_genres": ["dissertation", "thesis"]
+}

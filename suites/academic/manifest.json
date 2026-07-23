@@ -1,0 +1,50 @@
+{
+  "id": "academic",
+  "name": "Academic Writing",
+  "description": "Primary benchmark suite: dissertations, theses, literature reviews, and research proposals. Goal is iterative AI-score minimization while preserving scholarly meaning.",
+  "priority": 1,
+  "weight": 3.0,
+  "target_ai_score": 0.25,
+  "min_cosine": 0.85,
+  "max_iterations": 5,
+  "documents": [
+    {
+      "id": "dissertation_lit_review",
+      "path": "dissertation_lit_review.txt",
+      "genre": "dissertation",
+      "section": "literature_review",
+      "weight": 2.0,
+      "notes": "Key dissertation chapter; dense citations and formal transitions"
+    },
+    {
+      "id": "dissertation_methodology",
+      "path": "dissertation_methodology.txt",
+      "genre": "dissertation",
+      "section": "methodology",
+      "weight": 2.0,
+      "notes": "Methods chapter; procedural clarity must be preserved"
+    },
+    {
+      "id": "dissertation_discussion",
+      "path": "dissertation_discussion.txt",
+      "genre": "dissertation",
+      "section": "discussion",
+      "weight": 2.0,
+      "notes": "Interpretive chapter; claims and caveats must remain intact"
+    },
+    {
+      "id": "thesis_abstract",
+      "path": "thesis_abstract.txt",
+      "genre": "thesis",
+      "section": "abstract",
+      "weight": 1.5
+    },
+    {
+      "id": "research_proposal",
+      "path": "research_proposal.txt",
+      "genre": "proposal",
+      "section": "full",
+      "weight": 1.2
+    }
+  ]
+}
